@@ -1,0 +1,37 @@
+<project name="MeetingPlanner" basedir="." default="compile">
+
+    <property name="src" value="MeetingPlanner/src/main/java"/>
+    <property name="test" value="src/test/java"/>
+	<property name="doc" location="MeetingPlanner/doc"/>
+    <property name="build" value="build/classes"/>
+
+    <target name="clean">
+        <delete dir="${build}"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${build}/classes"/>
+        <javac srcdir="${src}" destdir="${build}/classes"/>
+    </target>
+
+    <target name="javadoc">
+        <javadoc destdir="${build}/docs" sourcepath="${src}" author="true" version="true" use="true" windowtitle="CalendarApp API"/>
+    </target>
+
+    <target name="test" depends="compile">
+        <mkdir dir="${build}/test"/>
+        <javac srcdir="${test}" destdir="${build}/test" includeantruntime="false"/>
+        <junit printsummary="true">
+            <classpath>
+                <pathelement path="${build}/classes"/>
+                <pathelement path="${build}/test"/>
+            </classpath>
+            <formatter type="plain"/>
+            <batchtest fork="yes">
+                <fileset dir="${test}">
+                    <include name="**/*Test.java"/>
+                </fileset>
+            </batchtest>
+        </junit>
+    </target>
+</project>

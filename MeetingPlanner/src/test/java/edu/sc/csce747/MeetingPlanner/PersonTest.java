@@ -2,8 +2,9 @@ package edu.sc.csce747.MeetingPlanner;
 
 import static org.junit.Assert.*;
 import org.junit.Test;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PersonTest {
-	// Add test methods here. 
-    // You are not required to write tests for all classes.
+	
 }
